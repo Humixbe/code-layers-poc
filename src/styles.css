@@ -1,0 +1,55 @@
+/*
+ * Design tokens for the POC.
+ * In a real setup these would come from Figma variables
+ * (exported with a plugin or the Variables REST API) so both sides share one source.
+ */
+:root {
+  /* Colour */
+  --color-brand: #0b6e4f;
+  --color-brand-hover: #095c42;
+  --color-brand-subtle: #e6f2ee;
+  --color-text: #1a1f24;
+  --color-text-muted: #5b6670;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f4f6f8;
+  --color-border: #d5dbe1;
+  --color-info: #1f5fbf;
+  --color-info-bg: #e8f0fc;
+  --color-success: #19734a;
+  --color-success-bg: #e4f4ec;
+  --color-warning: #8a5a00;
+  --color-warning-bg: #fdf3dc;
+  --color-error: #b3261e;
+  --color-error-bg: #fbe9e8;
+
+  /* Spacing (4px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Shape */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* Type */
+  --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 22px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-md);
+  color: var(--color-text);
+  background: var(--color-surface-alt);
+  -webkit-font-smoothing: antialiased;
+}
