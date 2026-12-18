@@ -36,7 +36,7 @@ npm run build-storybook  # static build in storybook-static/
 ```
 
 In a Figma code layer, set the environment variable `POC_STORY` to `button`, `text-field`, `alert` or
-`list-item` and the layer runs Storybook with only that component's docs page (no sidebar). Without it,
+`list-item` and the layer opens that component's Storybook docs page without Storybook's own interface, so Figma's point and edit can select the real component. Without it,
 the layer runs the full app. See `.figma/make/dev`.
 
 Live: https://humixbe.github.io/code-layers-poc/storybook/ (rebuilt on every merge into `main`, next to
