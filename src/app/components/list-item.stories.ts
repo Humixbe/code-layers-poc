@@ -17,12 +17,12 @@ const meta = preview.meta({
   render: (args) => {
     const { state, ...inputs } = args as typeof args & { state?: string };
     return {
-      props: { ...inputs, state: state ?? 'default' },
-      template: stateTemplate(ITEM_STATES, (cls) => `<poc-list-item ${cls} ${argsToTemplate(inputs)} />`),
+      props: { ...inputs },
+      template: stateTemplate(ITEM_STATES, state, (cls) => `<poc-list-item ${cls} ${argsToTemplate(inputs)} />`),
     };
   },
   parameters: {
-    docs: { source: { transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-list-item', args) } },
+    docs: { source: { type: 'code', transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-list-item', args) } },
   },
   // Keep the story's own styles (after this default, so a story can override it).
   decorators: [
