@@ -33,12 +33,15 @@ export type ButtonSize = 'md' | 'sm';
 
     .primary { background: var(--color-info); color: #fff; }
     .primary:hover:not(:disabled) { background: var(--color-brand-hover); }
+    .primary:active:not(:disabled) { background: var(--color-brand-pressed); }
 
     .secondary { background: var(--color-surface); color: var(--color-brand); border-color: var(--color-brand); }
     .secondary:hover:not(:disabled) { background: var(--color-brand-subtle); }
+    .secondary:active:not(:disabled) { background: var(--color-brand-subtle-pressed); }
 
     .ghost { background: transparent; color: var(--color-brand); }
     .ghost:hover:not(:disabled) { background: var(--color-brand-subtle); }
+    .ghost:active:not(:disabled) { background: var(--color-brand-subtle-pressed); }
 
     button:disabled { opacity: 0.4; cursor: not-allowed; }
     button:focus-visible { outline: 3px solid var(--color-info); outline-offset: 2px; }

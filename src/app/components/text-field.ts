@@ -39,9 +39,11 @@ let nextId = 0;
       color: var(--color-text);
     }
     input::placeholder { color: var(--color-text-muted); }
+    /* Same specificity on purpose: the later state wins (focus over hover, error and disabled over both). */
+    input:hover { border-color: var(--color-border-hover); }
     input:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 3px var(--color-brand-subtle); }
     input.invalid { border-color: var(--color-error); }
-    input:disabled { background: var(--color-surface-alt); color: var(--color-text-muted); }
+    input:disabled { border-color: var(--color-border); background: var(--color-surface-alt); color: var(--color-text-muted); }
 
     .msg { margin: 0; font-size: var(--font-size-sm); color: var(--color-text-muted); }
     .msg.error { color: var(--color-error); }

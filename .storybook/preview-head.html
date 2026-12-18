@@ -1,10 +1,12 @@
 <!--
-  Elements in a forced state (pseudo-states addon: pseudo-hover, pseudo-focus, ...)
-  show that state immediately, without the component's colour transition.
+  Elements in a forced state (pseudo-states addon: pseudo-hover, pseudo-hover-all, ...)
+  and everything inside them show that state immediately, without the component's
+  colour transition.
   Only affects Storybook, not the app.
 -->
 <style>
-  [class*='pseudo-'] {
+  [class*='pseudo-'],
+  [class*='pseudo-'] * {
     transition: none !important;
   }
 </style>

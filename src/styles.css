@@ -7,12 +7,16 @@
   /* Colour */
   --color-brand: #0b6e4f;
   --color-brand-hover: #095c42;
+  --color-brand-pressed: #074a35;
   --color-brand-subtle: #e6f2ee;
+  --color-brand-subtle-pressed: #cfe5dc;
   --color-text: #1a1f24;
   --color-text-muted: #5b6670;
   --color-surface: #ffffff;
   --color-surface-alt: #f4f6f8;
+  --color-surface-pressed: #e8ecf0;
   --color-border: #d5dbe1;
+  --color-border-hover: #a3afba;
   --color-info: #6b3fb8;
   --color-info-bg: #f0e9fb;
   --color-success: #19734a;
