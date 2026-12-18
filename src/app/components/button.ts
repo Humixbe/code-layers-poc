@@ -31,7 +31,7 @@ export type ButtonSize = 'md' | 'sm';
     .md { min-height: 48px; padding: 0 var(--space-6); font-size: var(--font-size-md); }
     .sm { min-height: 36px; padding: 0 var(--space-4); font-size: var(--font-size-sm); }
 
-    .primary { background: var(--color-brand); color: #fff; }
+    .primary { background: var(--color-info); color: #fff; }
     .primary:hover:not(:disabled) { background: var(--color-brand-hover); }
 
     .secondary { background: var(--color-surface); color: var(--color-brand); border-color: var(--color-brand); }
