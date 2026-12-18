@@ -25,12 +25,12 @@ const meta = preview.meta({
   render: (args) => {
     const { label, state, ...inputs } = args as typeof args & { label?: string; state?: string };
     return {
-      props: { ...inputs, label: label ?? 'Button', state: state ?? 'default' },
-      template: stateTemplate(BUTTON_STATES, (cls) => `<poc-button ${cls} ${argsToTemplate(inputs)}>{{ label }}</poc-button>`),
+      props: { ...inputs, label: label ?? 'Button' },
+      template: stateTemplate(BUTTON_STATES, state, (cls) => `<poc-button ${cls} ${argsToTemplate(inputs)}>{{ label }}</poc-button>`),
     };
   },
   parameters: {
-    docs: { source: { transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-button', args, 'label') } },
+    docs: { source: { type: 'code', transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-button', args, 'label') } },
   },
 });
 

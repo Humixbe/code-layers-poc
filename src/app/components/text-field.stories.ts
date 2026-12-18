@@ -22,12 +22,12 @@ const meta = preview.meta({
   render: (args) => {
     const { state, ...inputs } = args as typeof args & { state?: string };
     return {
-      props: { ...inputs, state: state ?? 'default' },
-      template: stateTemplate(FIELD_STATES, (cls) => `<poc-text-field ${cls} ${argsToTemplate(inputs)} />`),
+      props: { ...inputs },
+      template: stateTemplate(FIELD_STATES, state, (cls) => `<poc-text-field ${cls} ${argsToTemplate(inputs)} />`),
     };
   },
   parameters: {
-    docs: { source: { transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-text-field', args) } },
+    docs: { source: { type: 'code', transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-text-field', args) } },
   },
   // Keep the story's own styles (after this default, so a story can override it).
   decorators: [

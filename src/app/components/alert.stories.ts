@@ -1,5 +1,6 @@
 import { argsToTemplate } from '@storybook/angular-vite';
 import preview from '../../../.storybook/preview';
+import { componentSnippet } from '../../../.storybook/states';
 import { AlertComponent } from './alert';
 
 const meta = preview.meta({
@@ -16,6 +17,11 @@ const meta = preview.meta({
       template: `<poc-alert ${argsToTemplate(inputs)}>${message ?? 'Message'}</poc-alert>`,
       styles: [':host { display: block; max-width: 528px; }'],
     };
+  },
+  // "Show code": the component with its args, instead of Storybook's own snippet, which
+  // can't resolve the projected message.
+  parameters: {
+    docs: { source: { type: 'code', transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-alert', args, 'message') } },
   },
 });
 
