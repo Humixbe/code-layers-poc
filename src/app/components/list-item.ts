@@ -40,6 +40,7 @@ import { Component, input, output } from '@angular/core';
       cursor: pointer;
     }
     .item:hover { background: var(--color-surface-alt); }
+    .item:active { background: var(--color-surface-pressed); }
     .item:focus-visible { outline: 3px solid var(--color-info); outline-offset: -3px; }
 
     .avatar {
