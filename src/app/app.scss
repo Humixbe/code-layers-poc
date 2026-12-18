@@ -99,3 +99,8 @@ section h2 {
   gap: var(--space-2);
   margin-top: var(--space-2);
 }
+
+// A single component or the flow on its own (one Figma code layer per page)
+main.single {
+  padding-top: var(--space-6);
+}

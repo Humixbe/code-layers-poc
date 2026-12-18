@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# Which part of the app this code layer shows: all (default), button, text-field,
+# alert, list-item or flow. Set POC_VIEW per code layer in Figma's environment
+# variables. The file is not committed (see .gitignore).
+printf '{"view":"%s"}\n' "${POC_VIEW:-all}" > public/view.json
+
 exec node ./node_modules/@angular/cli/bin/ng.js serve --host 0.0.0.0 --port "${PORT:?PORT is required}"

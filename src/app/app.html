@@ -1,80 +1,111 @@
-<header class="topbar">
-  <h1>Hybrid components</h1>
-  <nav class="tabs" aria-label="View">
-    <button type="button" [class.active]="view() === 'components'" (click)="view.set('components')">
-      Components
-    </button>
-    <button type="button" [class.active]="view() === 'flow'" (click)="view.set('flow')">
-      Flow demo
-    </button>
-  </nav>
-</header>
+<!-- Each part of the showcase is a template, so it can be shown in the full app or on its own. -->
 
-<main>
-  @if (view() === 'components') {
-    <section>
-      <h2>Button</h2>
-      <div class="row">
-        <poc-button>Primary</poc-button>
-        <poc-button variant="secondary">Secondary</poc-button>
-        <poc-button variant="ghost">Ghost</poc-button>
-      </div>
-      <div class="row">
-        <poc-button size="sm">Small</poc-button>
-        <poc-button size="sm" variant="secondary">Small</poc-button>
-        <poc-button [disabled]="true">Disabled</poc-button>
-      </div>
-    </section>
+<ng-template #buttonSection>
+  <section>
+    <h2>Button</h2>
+    <div class="row">
+      <poc-button>Primary</poc-button>
+      <poc-button variant="secondary">Secondary</poc-button>
+      <poc-button variant="ghost">Ghost</poc-button>
+    </div>
+    <div class="row">
+      <poc-button size="sm">Small</poc-button>
+      <poc-button size="sm" variant="secondary">Small</poc-button>
+      <poc-button [disabled]="true">Disabled</poc-button>
+    </div>
+  </section>
+</ng-template>
 
-    <section>
-      <h2>Text field</h2>
-      <div class="stack">
-        <poc-text-field label="Payee name" placeholder="e.g. Jan Peeters" />
-        <poc-text-field label="Amount" placeholder="0,00" hint="Max. € 2.500 per day" inputMode="decimal" />
-        <poc-text-field label="IBAN" value="BE00 1234" error="Enter a valid IBAN" />
-        <poc-text-field label="Reference" value="Read-only value" [disabled]="true" />
-      </div>
-    </section>
+<ng-template #textFieldSection>
+  <section>
+    <h2>Text field</h2>
+    <div class="stack">
+      <poc-text-field label="Payee name" placeholder="e.g. Jan Peeters" />
+      <poc-text-field label="Amount" placeholder="0,00" hint="Max. € 2.500 per day" inputMode="decimal" />
+      <poc-text-field label="IBAN" value="BE00 1234" error="Enter a valid IBAN" />
+      <poc-text-field label="Reference" value="Read-only value" [disabled]="true" />
+    </div>
+  </section>
+</ng-template>
 
-    <section>
-      <h2>Alert</h2>
-      <div class="stack">
-        <poc-alert tone="info" title="Good to know">Transfers before 3 pm arrive today.</poc-alert>
-        <poc-alert tone="success" title="Payee saved">You can now send money to this payee.</poc-alert>
-        <poc-alert tone="warning">Your session ends in 2 minutes.</poc-alert>
-        <poc-alert tone="error" title="Something went wrong">Try again in a few minutes.</poc-alert>
-      </div>
-    </section>
+<ng-template #alertSection>
+  <section>
+    <h2>Alert</h2>
+    <div class="stack">
+      <poc-alert tone="info" title="Good to know">Transfers before 3 pm arrive today.</poc-alert>
+      <poc-alert tone="success" title="Payee saved">You can now send money to this payee.</poc-alert>
+      <poc-alert tone="warning">Your session ends in 2 minutes.</poc-alert>
+      <poc-alert tone="error" title="Something went wrong">Try again in a few minutes.</poc-alert>
+    </div>
+  </section>
+</ng-template>
 
-    <section>
-      <h2>List item</h2>
-      <div class="card">
-        <poc-list-item title="Current account" subtitle="BE68 5390 0754 7034" trailing="€ 1.245,30" />
-        <poc-list-item title="Jan Peeters" subtitle="Yesterday · Transfer" initials="JP" trailing="-€ 45,00" />
-        <poc-list-item title="Settings" [chevron]="true" />
-      </div>
-    </section>
-  } @else {
-    <section class="flow">
-      <h2>Add a payee</h2>
-      <p class="lead">Example of a hybrid flow screen built only from the components above.</p>
+<ng-template #listItemSection>
+  <section>
+    <h2>List item</h2>
+    <div class="card">
+      <poc-list-item title="Current account" subtitle="BE68 5390 0754 7034" trailing="€ 1.245,30" />
+      <poc-list-item title="Jan Peeters" subtitle="Yesterday · Transfer" initials="JP" trailing="-€ 45,00" />
+      <poc-list-item title="Settings" [chevron]="true" />
+    </div>
+  </section>
+</ng-template>
 
-      @if (success()) {
-        <poc-alert tone="success" title="Payee saved">
-          {{ payeeName() }} has been added to your payees.
-        </poc-alert>
-        <poc-button variant="secondary" [fullWidth]="true" (pressed)="reset()">Add another payee</poc-button>
-      } @else {
-        <poc-alert tone="info">Payees you add here are also available in the native app.</poc-alert>
-        <form class="stack" (submit)="$event.preventDefault(); save()">
-          <poc-text-field label="Name" placeholder="e.g. Jan Peeters" [(value)]="payeeName" [error]="nameError()" />
-          <poc-text-field label="IBAN" placeholder="BE.. .... .... ...." [(value)]="iban" [error]="ibanError()" />
-          <div class="actions">
-            <poc-button type="submit" [fullWidth]="true">Save payee</poc-button>
-            <poc-button variant="ghost" [fullWidth]="true" (pressed)="reset()">Cancel</poc-button>
-          </div>
-        </form>
-      }
-    </section>
-  }
-</main>
+<ng-template #flowSection>
+  <section class="flow">
+    <h2>Add a payee</h2>
+    <p class="lead">Example of a hybrid flow screen built only from the components above.</p>
+
+    @if (success()) {
+      <poc-alert tone="success" title="Payee saved">
+        {{ payeeName() }} has been added to your payees.
+      </poc-alert>
+      <poc-button variant="secondary" [fullWidth]="true" (pressed)="reset()">Add another payee</poc-button>
+    } @else {
+      <poc-alert tone="info">Payees you add here are also available in the native app.</poc-alert>
+      <form class="stack" (submit)="$event.preventDefault(); save()">
+        <poc-text-field label="Name" placeholder="e.g. Jan Peeters" [(value)]="payeeName" [error]="nameError()" />
+        <poc-text-field label="IBAN" placeholder="BE.. .... .... ...." [(value)]="iban" [error]="ibanError()" />
+        <div class="actions">
+          <poc-button type="submit" [fullWidth]="true">Save payee</poc-button>
+          <poc-button variant="ghost" [fullWidth]="true" (pressed)="reset()">Cancel</poc-button>
+        </div>
+      </form>
+    }
+  </section>
+</ng-template>
+
+@if (view() === 'all') {
+  <header class="topbar">
+    <h1>Hybrid components</h1>
+    <nav class="tabs" aria-label="View">
+      <button type="button" [class.active]="tab() === 'components'" (click)="tab.set('components')">
+        Components
+      </button>
+      <button type="button" [class.active]="tab() === 'flow'" (click)="tab.set('flow')">
+        Flow demo
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    @if (tab() === 'components') {
+      <ng-container [ngTemplateOutlet]="buttonSection" />
+      <ng-container [ngTemplateOutlet]="textFieldSection" />
+      <ng-container [ngTemplateOutlet]="alertSection" />
+      <ng-container [ngTemplateOutlet]="listItemSection" />
+    } @else {
+      <ng-container [ngTemplateOutlet]="flowSection" />
+    }
+  </main>
+} @else {
+  <main class="single">
+    @switch (view()) {
+      @case ('button') { <ng-container [ngTemplateOutlet]="buttonSection" /> }
+      @case ('text-field') { <ng-container [ngTemplateOutlet]="textFieldSection" /> }
+      @case ('alert') { <ng-container [ngTemplateOutlet]="alertSection" /> }
+      @case ('list-item') { <ng-container [ngTemplateOutlet]="listItemSection" /> }
+      @case ('flow') { <ng-container [ngTemplateOutlet]="flowSection" /> }
+    }
+  </main>
+}

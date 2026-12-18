@@ -43,3 +43,6 @@ __screenshots__/
 .DS_Store
 Thumbs.db
 
+
+# Per-code-layer view, written by .figma/make/dev
+/public/view.json
