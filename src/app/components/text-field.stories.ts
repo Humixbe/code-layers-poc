@@ -1,7 +1,9 @@
 import { argsToTemplate } from '@storybook/angular-vite';
 import preview from '../../../.storybook/preview';
-import { stateArgType, stateAttr } from '../../../.storybook/states';
+import { componentSnippet, stateArgType, stateTemplate, type InteractionState } from '../../../.storybook/states';
 import { TextFieldComponent } from './text-field';
+
+const FIELD_STATES: InteractionState[] = ['default', 'hover', 'focus'];
 
 const meta = preview.meta({
   title: 'Components/Text field',
@@ -12,16 +14,20 @@ const meta = preview.meta({
     inputMode: { control: 'inline-radio', options: ['text', 'numeric', 'decimal', 'email'] },
     // Internal, not part of the component's API.
     id: { table: { disable: true } },
-    state: stateArgType(['default', 'hover', 'focus']),
+    state: stateArgType(FIELD_STATES),
   } as object,
   args: { label: 'Payee name', placeholder: 'e.g. Jan Peeters', hint: '', error: '', disabled: false, value: '', state: 'default' } as object,
-  // The state is a Storybook-only control (see .storybook/states.ts).
+  // The state is a Storybook-only control: one field per state, only the selected one
+  // shown (see .storybook/states.ts).
   render: (args) => {
     const { state, ...inputs } = args as typeof args & { state?: string };
     return {
-      props: inputs,
-      template: `<poc-text-field ${stateAttr(state)} ${argsToTemplate(inputs)} />`,
+      props: { ...inputs, state: state ?? 'default' },
+      template: stateTemplate(FIELD_STATES, (cls) => `<poc-text-field ${cls} ${argsToTemplate(inputs)} />`),
     };
+  },
+  parameters: {
+    docs: { source: { transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-text-field', args) } },
   },
   // Keep the story's own styles (after this default, so a story can override it).
   decorators: [
@@ -53,6 +59,7 @@ export const States = meta.story({
   }),
   parameters: {
     controls: { disable: true },
+    docs: { source: { transform: (code: string) => code } },
     pseudo: { hover: ['#field-hover input'], focus: ['#field-focus input'] },
   },
 });

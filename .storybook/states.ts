@@ -15,11 +15,27 @@ const STATE_CLASSES: Record<InteractionState, string> = {
   focus: 'pseudo-focus-all pseudo-focus-visible-all',
 };
 
-/** The class attribute to put on the component's host element for a state ('' for default). */
-export const stateAttr = (state: unknown): string => {
-  const classes = STATE_CLASSES[state as InteractionState];
-  return classes ? `class="${classes}"` : '';
-};
+/**
+ * The story template for the state control: the component once per state, each in its
+ * own wrapper, with only the selected state shown (the others are hidden by
+ * preview-head.html). The story's props need `state`.
+ *
+ * Every state is a separate element on purpose. Figma's point and edit applies an edit
+ * to the element you select ("This element only"). If one element switched between
+ * states, a colour set on Default would also cover Hover. Now an edit stays on the state
+ * it was made on. The template is the same for every state, so switching doesn't
+ * re-render anything either.
+ *
+ * `element` gets the class attribute for a state ('' for default) and returns the
+ * component's markup.
+ */
+export const stateTemplate = (states: InteractionState[], element: (classAttr: string) => string): string =>
+  states
+    .map((state) => {
+      const classes = STATE_CLASSES[state];
+      return `<div class="poc-state" [class.poc-state-shown]="state === '${state}'">${element(classes ? `class="${classes}"` : '')}</div>`;
+    })
+    .join('');
 
 /** The argType for the control. Not a component input, so it sits in its own category. */
 export const stateArgType = (options: InteractionState[]) => ({
@@ -28,3 +44,21 @@ export const stateArgType = (options: InteractionState[]) => ({
   description: 'Interaction state, forced for inspection (Storybook only, not an input)',
   table: { category: 'Storybook', defaultValue: { summary: 'default' } },
 });
+
+/**
+ * "Show code" snippet for a story that uses stateTemplate: the component once, with its
+ * args as attributes, instead of the hidden per-state copies. `content` names the arg
+ * that is projected content (for example a button's label).
+ */
+export const componentSnippet = (tag: string, args: Record<string, unknown>, content?: string): string => {
+  const attrs = Object.entries(args)
+    .filter(([key, value]) => key !== 'state' && key !== content && typeof value !== 'function')
+    .flatMap(([key, value]) => {
+      if (typeof value === 'string') return value ? [`${key}="${value}"`] : [];
+      if (typeof value === 'boolean') return value ? [`[${key}]="true"`] : [];
+      if (typeof value === 'number') return [`[${key}]="${value}"`];
+      return [];
+    });
+  const open = [tag, ...attrs].join(' ');
+  return content ? `<${open}>${args[content] ?? ''}</${tag}>` : `<${open} />`;
+};

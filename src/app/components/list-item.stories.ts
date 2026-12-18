@@ -1,22 +1,28 @@
 import { fn } from 'storybook/test';
 import { argsToTemplate } from '@storybook/angular-vite';
 import preview from '../../../.storybook/preview';
-import { stateArgType, stateAttr } from '../../../.storybook/states';
+import { componentSnippet, stateArgType, stateTemplate, type InteractionState } from '../../../.storybook/states';
 import { ListItemComponent } from './list-item';
+
+const ITEM_STATES: InteractionState[] = ['default', 'hover', 'pressed', 'focus'];
 
 const meta = preview.meta({
   title: 'Components/List item',
   component: ListItemComponent,
   tags: ['autodocs'],
-  argTypes: { state: stateArgType(['default', 'hover', 'pressed', 'focus']) } as object,
+  argTypes: { state: stateArgType(ITEM_STATES) } as object,
   args: { title: 'Current account', subtitle: '', initials: '', trailing: '', chevron: true, selected: fn(), state: 'default' } as object,
-  // The state is a Storybook-only control (see .storybook/states.ts).
+  // The state is a Storybook-only control: one item per state, only the selected one
+  // shown (see .storybook/states.ts).
   render: (args) => {
     const { state, ...inputs } = args as typeof args & { state?: string };
     return {
-      props: inputs,
-      template: `<poc-list-item ${stateAttr(state)} ${argsToTemplate(inputs)} />`,
+      props: { ...inputs, state: state ?? 'default' },
+      template: stateTemplate(ITEM_STATES, (cls) => `<poc-list-item ${cls} ${argsToTemplate(inputs)} />`),
     };
+  },
+  parameters: {
+    docs: { source: { transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-list-item', args) } },
   },
   // Keep the story's own styles (after this default, so a story can override it).
   decorators: [
@@ -46,6 +52,7 @@ export const States = meta.story({
   }),
   parameters: {
     controls: { disable: true },
+    docs: { source: { transform: (code: string) => code } },
     pseudo: { hover: ['#item-hover button'], active: ['#item-pressed button'], focusVisible: ['#item-focus button'] },
   },
 });

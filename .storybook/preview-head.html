@@ -1,10 +1,17 @@
 <!--
-  Elements in a forced state (pseudo-states addon: pseudo-hover, pseudo-hover-all, ...)
-  and everything inside them show that state immediately, without the component's
-  colour transition.
   Only affects Storybook, not the app.
+
+  1. The state control renders a component once per state and shows only the selected
+     one (see states.ts).
+  2. Elements in a forced state (pseudo-states addon: pseudo-hover, pseudo-hover-all, ...)
+     and everything inside them show that state immediately, without the component's
+     colour transition.
 -->
 <style>
+  .poc-state:not(.poc-state-shown) {
+    display: none;
+  }
+
   [class*='pseudo-'],
   [class*='pseudo-'] * {
     transition: none !important;
