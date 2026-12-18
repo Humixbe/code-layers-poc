@@ -30,7 +30,7 @@ const ICONS: Record<AlertTone, string> = {
       border-radius: var(--radius-md);
       border-left: 4px solid currentColor;
     }
-    .info { color: var(--color-info); background: var(--color-info-bg); }
+    .info { color: var(--color-purple); background: var(--color-purple-bg); }
     .success { color: var(--color-success); background: var(--color-success-bg); }
     .warning { color: var(--color-warning); background: var(--color-warning-bg); }
     .error { color: var(--color-error); background: var(--color-error-bg); }
