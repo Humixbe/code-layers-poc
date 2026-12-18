@@ -8,7 +8,7 @@ export default defineMain({
   stories: focus
     ? [`../src/app/components/${focus}.stories.ts`]
     : ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-  addons: ['@storybook/addon-a11y', '@storybook/addon-docs'],
+  addons: ['@storybook/addon-a11y', '@storybook/addon-docs', 'storybook-addon-pseudo-states'],
   framework: '@storybook/angular-vite',
   // Tells the Storybook UI (manager.ts) to hide its sidebar and panels.
   env: (config) => ({ ...config, STORYBOOK_FOCUS: focus ?? '' }),
