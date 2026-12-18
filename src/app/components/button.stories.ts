@@ -1,8 +1,10 @@
 import { argsToTemplate } from '@storybook/angular-vite';
 import { fn } from 'storybook/test';
 import preview from '../../../.storybook/preview';
-import { stateArgType, stateAttr } from '../../../.storybook/states';
+import { componentSnippet, stateArgType, stateTemplate, type InteractionState } from '../../../.storybook/states';
 import { ButtonComponent } from './button';
+
+const BUTTON_STATES: InteractionState[] = ['default', 'hover', 'pressed', 'focus'];
 
 const meta = preview.meta({
   title: 'Components/Button',
@@ -14,17 +16,21 @@ const meta = preview.meta({
     type: { control: 'inline-radio', options: ['button', 'submit'] },
     // Internal helper, not part of the component's API.
     classes: { table: { disable: true } },
-    state: stateArgType(['default', 'hover', 'pressed', 'focus']),
+    state: stateArgType(BUTTON_STATES),
   } as object,
   args: { variant: 'primary', size: 'md', disabled: false, fullWidth: false, pressed: fn(), state: 'default' } as object,
   // The label is projected content (<poc-button>Label</poc-button>), not an input.
-  // The state is a Storybook-only control (see .storybook/states.ts).
+  // The state is a Storybook-only control: one button per state, only the selected one
+  // shown (see .storybook/states.ts).
   render: (args) => {
     const { label, state, ...inputs } = args as typeof args & { label?: string; state?: string };
     return {
-      props: inputs,
-      template: `<poc-button ${stateAttr(state)} ${argsToTemplate(inputs)}>${label ?? 'Button'}</poc-button>`,
+      props: { ...inputs, label: label ?? 'Button', state: state ?? 'default' },
+      template: stateTemplate(BUTTON_STATES, (cls) => `<poc-button ${cls} ${argsToTemplate(inputs)}>{{ label }}</poc-button>`),
     };
+  },
+  parameters: {
+    docs: { source: { transform: (_code: string, { args }: { args: Record<string, unknown> }) => componentSnippet('poc-button', args, 'label') } },
   },
 });
 
@@ -63,6 +69,7 @@ export const States = meta.story({
   }),
   parameters: {
     controls: { disable: true },
+    docs: { source: { transform: (code: string) => code } },
     pseudo: {
       hover: VARIANTS.map((v) => `#${v}-hover button`),
       active: VARIANTS.map((v) => `#${v}-pressed button`),
