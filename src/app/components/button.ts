@@ -32,7 +32,7 @@ export type ButtonSize = 'md' | 'sm';
     .sm { min-height: 36px; padding: 0 var(--space-4); font-size: var(--font-size-sm); }
 
     .primary { background: var(--color-info); color: #fff; }
-    .primary:hover:not(:disabled) { background: var(--color-brand-hover); }
+    .primary:hover:not(:disabled) { background: rgba(107, 63, 184, 0.75); }
     .primary:active:not(:disabled) { background: var(--color-brand-pressed); }
 
     .secondary { background: var(--color-surface); color: var(--color-brand); border-color: var(--color-brand); }
