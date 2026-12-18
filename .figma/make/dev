@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# POC_STORY (set per code layer in Figma: button, text-field, alert or list-item)
+# shows only that component, in Storybook. Without it, the full Angular app runs.
+if [[ -n "${POC_STORY:-}" ]]; then
+  exec node ./node_modules/@angular/cli/bin/ng.js run code-layers-poc:storybook --host 0.0.0.0 --port "${PORT:?PORT is required}" --ci
+fi
+
 exec node ./node_modules/@angular/cli/bin/ng.js serve --host 0.0.0.0 --port "${PORT:?PORT is required}"

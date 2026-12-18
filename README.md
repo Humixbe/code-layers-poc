@@ -25,6 +25,23 @@ npm run build    # production build in dist/
 
 Requires Node 20.19+, 22.12+ or 24+.
 
+## Storybook
+
+Every component has a stories file next to it (`src/app/components/*.stories.ts`), with one story per
+variant and a generated docs page with all inputs.
+
+```bash
+npm run storybook        # http://localhost:6006
+npm run build-storybook  # static build in storybook-static/
+```
+
+In a Figma code layer, set the environment variable `POC_STORY` to `button`, `text-field`, `alert` or
+`list-item` and the layer runs Storybook with only that component's docs page (no sidebar). Without it,
+the layer runs the full app. See `.figma/make/dev`.
+
+Live: https://humixbe.github.io/code-layers-poc/storybook/ (rebuilt on every merge into `main`, next to
+the app at https://humixbe.github.io/code-layers-poc/).
+
 ## Things to try with Code Layers
 
 1. **Code → Figma:** change a token in `src/styles.css` (for example `--color-brand`) or a component
